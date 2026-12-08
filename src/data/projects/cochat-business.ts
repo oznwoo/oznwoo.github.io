@@ -19,11 +19,11 @@ import type { ProjectDetail } from "./types"
 
 export const cochatBusinessDetail: ProjectDetail = {
   period: "2026.03 – 2026.04",
-  role: "서비스 기획 총괄 | 풀스택 개발 | 팀 리더",
+  role: "아이디어 제안 | 팀 리더 | 풀스택 개발",
   teamSize: 6,
   teamLead: true,
   contributions: [
-    { label: "기획", percent: 80 },
+    { label: "기획", percent: 40 },
     { label: "UI/UX", percent: 30 },
     { label: "프론트엔드", percent: 50 },
     { label: "백엔드", percent: 50 },
@@ -43,7 +43,7 @@ export const cochatBusinessDetail: ProjectDetail = {
   aboutImage: cochatBusinessAboutHero,
   roleHeadline: "프론트엔드 · 백엔드 개발",
   roleBody:
-    "아이디어 제안부터 팀 구성, 기능 우선순위 결정까지 **팀을 이끌었고**, **프론트엔드·백엔드 개발**에 직접 참여했습니다.",
+    "아이디어를 제안하고 **팀 리더**로 6인 팀을 이끌었으며, **프론트엔드·백엔드 개발**에 직접 참여했습니다.",
   roleImage: cochatBusinessAboutRole,
   demoHeadline: "메신저 알림을 모으고 AI가 급한 순서대로 정리하기까지",
   demoBody:
