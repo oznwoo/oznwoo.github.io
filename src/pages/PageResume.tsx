@@ -9,6 +9,7 @@ import {
 } from "@/data/resume"
 import { SkillIcon } from "@/lib/skillIcons"
 import { Reveal } from "@/components/ui/Reveal"
+import { TitleWhisper } from "@/components/ui/TitleWhisper"
 import { useSlideReveal } from "@/hooks/useSlideReveal"
 import { useIsMobile } from "@/hooks/useIsMobile"
 
@@ -41,12 +42,19 @@ export function PageResume({ isActive = true }: { isActive?: boolean }) {
         >
           Resume
         </span>
-        <h2
-          style={{ fontFamily: "var(--font-display)", fontWeight: 700 }}
-          className="text-[clamp(1.1rem,5vw,2.2rem)] text-[#0C0F1A] mt-1 mb-3 sm:mb-5 md:mb-6"
-        >
-          이력
-        </h2>
+        <div className="mt-1 mb-3 flex items-baseline gap-3 sm:mb-5 sm:gap-4 md:mb-6">
+          <h2
+            style={{ fontFamily: "var(--font-display)", fontWeight: 700 }}
+            className="text-[clamp(1.1rem,5vw,2.2rem)] text-[#0C0F1A]"
+          >
+            이력
+          </h2>
+          {/* 블록 등장(데스크톱 마지막 행 950ms, 모바일 마지막 블록 1250ms)과
+              Reveal 0.7s 전환이 끝난 뒤에 시작 */}
+          <TitleWhisper isActive={isActive} delayMs={isMobile ? 1950 : 1650}>
+            기초는 이렇게 쌓아 왔습니다
+          </TitleWhisper>
+        </div>
         <div className="grid grid-cols-1 gap-x-6 gap-y-3 sm:gap-x-8 sm:gap-y-5 md:grid-cols-2 md:gap-x-14 md:gap-y-7">
           <TimelineBlock
             label="Education"

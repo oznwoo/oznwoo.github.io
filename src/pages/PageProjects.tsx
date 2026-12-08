@@ -3,6 +3,7 @@ import { Page } from "@/components/layout/Page"
 import { PROJECTS, PROJECT_ACCENT } from "@/data/projects"
 import { hexToRgba, mixWithWhite } from "@/lib/color"
 import { Reveal } from "@/components/ui/Reveal"
+import { TitleWhisper } from "@/components/ui/TitleWhisper"
 import { useSlideReveal } from "@/hooks/useSlideReveal"
 import { useIsMobile } from "@/hooks/useIsMobile"
 
@@ -29,12 +30,18 @@ export function PageProjects({
             >
               Projects
             </span>
-            <h2
-              style={{ fontFamily: "var(--font-display)", fontWeight: 700 }}
-              className="text-[clamp(1.4rem,3vw,2.2rem)] text-[#0C0F1A] mt-1"
-            >
-              주요 프로젝트
-            </h2>
+            <div className="mt-1 flex items-baseline gap-4">
+              <h2
+                style={{ fontFamily: "var(--font-display)", fontWeight: 700 }}
+                className="text-[clamp(1.4rem,3vw,2.2rem)] text-[#0C0F1A]"
+              >
+                주요 프로젝트
+              </h2>
+              {/* 카드 두 행 등장(750·850ms)과 Reveal 0.7s 전환이 끝난 뒤에 시작 */}
+              <TitleWhisper isActive={isActive} delayMs={1550}>
+                직접 겪으며 만든 것들입니다
+              </TitleWhisper>
+            </div>
           </div>
           <a
             href="https://github.com/oznwoo"
