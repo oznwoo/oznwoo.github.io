@@ -6,15 +6,7 @@ export type TimelineEntry = {
   link?: string
 }
 
-export const CORE_SKILLS = [
-  "Python",
-  "TypeScript",
-  "React",
-  "Next.js",
-  "FastAPI",
-  "PostgreSQL",
-  "Claude Code",
-]
+export const CORE_SKILLS = ["TypeScript", "Next.js", "Python", "FastAPI"]
 
 export const EXP_COLS = [
   {
@@ -66,9 +58,14 @@ export const EXP_COLS = [
         date: "2024.09",
         link: "/documents/gtq-1-certificate.pdf",
       },
+    ],
+  },
+  {
+    title: "어학",
+    items: [
       {
         name: "TOEIC Speaking AL",
-        sub: "어학 · ETS",
+        sub: "ETS",
         date: "2026.10",
         link: "/documents/toeic-speaking-certificate.pdf",
       },
@@ -92,6 +89,6 @@ export const EXP_COLS = [
   },
 ]
 
-// RESUME 섹션 헤더(EDUCATION/ACTIVITIES/AWARDS/CERTIFICATIONS/SKILLS) 색 —
+// RESUME 섹션 헤더(EDUCATION/ACTIVITIES/AWARDS/CERTIFICATIONS/SKILLS/LANGUAGE) 색 —
 // 좌측 네비게이터의 현재 선택 dot과 같은 메인 컬러로 통일한다.
 export const RESUME_HEADER_COLOR = "#4F6EF7"

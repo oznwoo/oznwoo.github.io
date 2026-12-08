@@ -17,11 +17,12 @@ export function PageResume({ isActive = true }: { isActive?: boolean }) {
   const activity = EXP_COLS.find((col) => col.title === "활동")
   const award = EXP_COLS.find((col) => col.title === "수상")
   const certificate = EXP_COLS.find((col) => col.title === "자격증")
+  const language = EXP_COLS.find((col) => col.title === "어학")
 
   // 페이지 전환이 끝나면 카테고리 헤더(EDUCATION 등)와 그 내용이 한 덩어리로
   // 위에서 아래로 나타난다. 페이지 라벨(RESUME)과 "이력" 타이틀만 고정.
-  // 데스크톱은 2열 그리드(교육·활동 / 수상·자격증 / 스킬 한 줄)라 같은 가로
-  // 행끼리 한 타이밍에 등장하고, 모바일은 세로 1열이라 다섯 블록을 조금씩
+  // 데스크톱은 2열 그리드(교육·활동 / 수상·자격증 / 스킬·어학)라 같은 가로
+  // 행끼리 한 타이밍에 등장하고, 모바일은 세로 1열이라 여섯 블록을 조금씩
   // 늦춰 계단식으로 등장시킨다. 계단 간격은 전 페이지 공통 100ms.
   const isMobile = useIsMobile()
   const eduRevealed = useSlideReveal(isActive)
@@ -29,6 +30,7 @@ export function PageResume({ isActive = true }: { isActive?: boolean }) {
   const awardRevealed = useSlideReveal(isActive, isMobile ? 950 : 850)
   const certRevealed = useSlideReveal(isActive, isMobile ? 1050 : 850)
   const skillRevealed = useSlideReveal(isActive, isMobile ? 1150 : 950)
+  const langRevealed = useSlideReveal(isActive, isMobile ? 1250 : 950)
 
   return (
     <Page>
@@ -66,10 +68,10 @@ export function PageResume({ isActive = true }: { isActive?: boolean }) {
             items={certificate?.items}
             show={certRevealed}
           />
-          <div className="md:col-span-2">
+          <div>
             <Reveal show={skillRevealed}>
               <ResumeCardHeader label="Skills" color={RESUME_HEADER_COLOR} />
-              <div className="grid grid-cols-4 gap-x-2 gap-y-1.5 sm:gap-x-6 sm:gap-y-3 md:grid-cols-7">
+              <div className="grid grid-cols-4 gap-x-2 gap-y-1.5 sm:gap-x-6 sm:gap-y-3">
                 {CORE_SKILLS.map((item) => (
                   <div
                     key={item}
@@ -89,6 +91,11 @@ export function PageResume({ isActive = true }: { isActive?: boolean }) {
               </div>
             </Reveal>
           </div>
+          <TimelineBlock
+            label="Language"
+            items={language?.items}
+            show={langRevealed}
+          />
         </div>
       </div>
     </Page>
