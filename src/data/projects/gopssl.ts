@@ -39,7 +39,7 @@ export const gopsslDetail: ProjectDetail = {
   aboutImage: gopsslAboutHero,
   roleHeadline: "기획 · 디자인 · 모바일 풀스택 개발 · 배포",
   roleBody:
-    "어머니의 미용실 운영을 곁에서 지켜보며 **꼭 필요한 기능만** 추렸고, **화면 설계·앱·서버 개발·배포**까지 이어서 진행했습니다.",
+    "어머니의 미용실 운영을 곁에서 지켜보며 **꼭 필요한 기능만** 추렸고, **화면 설계·앱·서버 개발·배포**까지 이어서 진행했습니다. 2025.08부터 실제 매장에서 쓰이고 있으며, 현재 **Play Store 비공개 테스트**를 진행 중입니다.",
   roleImage: gopsslAboutRole,
   demoHeadline: "고객 카드 등록부터 매출 입력, 월별 대시보드 확인까지",
   demoBody:
@@ -90,7 +90,7 @@ export const gopsslDetail: ProjectDetail = {
   solution: [
     {
       title: "워크인 미용실에 맞춘 단순한 앱",
-      body: "예약 기능을 걷어내고 고객·시술·매출에 꼭 필요한 화면만 직접 설계했고, 실사용자(어머니) 피드백을 반영해 반복 개선했습니다. 무료 인프라로 운영해 매달 나가는 구독료도 없습니다.",
+      body: "예약 기능을 걷어내고 고객·시술·매출에 꼭 필요한 화면만 직접 설계했고, 실사용자(어머니) 피드백을 반영해 반복 개선했습니다. 앱 내 피드백 배너로 받은 요청은 바로 반영합니다(예: 삭제된 고객의 시술 내역 보기를 요청 당일 1.3.1로 배포).",
       images: [
         gopsslSolutionHome,
         gopsslSolutionSettings,
@@ -124,10 +124,10 @@ export const gopsslDetail: ProjectDetail = {
             ],
           },
           {
-            title: "매달 나가는 비용 없음",
+            title: "월 구독료 없이 직접 운영",
             detail: [
               "직접 만들어 **월 구독료 0원**",
-              "서버도 **무료 티어로 운영비 0원**",
+              "**AWS Lightsail + 자체 도메인**으로 직접 배포",
             ],
           },
         ],
@@ -136,7 +136,7 @@ export const gopsslDetail: ProjectDetail = {
     },
     {
       title: "고객 카드로 정보 통합",
-      body: "고객별 방문 이력과 시술·결제 내역을 카드 한 장에 모아 저장하고, 이름 검색이나 초성 정렬로 빠르게 찾습니다. 방문 횟수도 함께 표시돼 단골을 한눈에 알 수 있습니다.",
+      body: "고객별 방문 이력과 시술·결제 내역을 카드 한 장에 모아 저장하고, 이름 검색이나 초성 정렬로 빠르게 찾습니다. 방문 횟수도 함께 표시돼 단골을 한눈에 알 수 있습니다. 고객 데이터는 매장별 테넌트로 분리해 저장하고, 계정은 argon2id 비밀번호 해시와 액세스·리프레시 토큰 분리로 보호합니다.",
       images: [gopsslSolutionCustomerList, gopsslSolutionCustomerCard],
       imagesShowArrows: false,
       imagesOverlap: true,
@@ -217,9 +217,9 @@ export const gopsslDetail: ProjectDetail = {
     },
   ],
   outcome: [
-    { stat: "약 350명", label: "실사용 누적 등록 고객" },
+    { stat: "2025.08~", label: "실제 매장에서 사용 중" },
     { stat: "100%", label: "단독 설계·개발" },
-    { stat: "0원", label: "월 운영비 (무료 티어)" },
+    { stat: "당일 배포", label: "앱 내 피드백 요청 반영 (v1.3.1)" },
   ],
   outcomeGallery: [
     {
@@ -227,7 +227,7 @@ export const gopsslDetail: ProjectDetail = {
       body: "",
       shortBody: [
         "예약 없이 **워크인으로 운영하는 매장** 전용으로 설계",
-        "고객·시술·매출 **꼭 필요한 화면만** 남김",
+        "앱 내 피드백 요청을 **당일 배포**로 반영 (v1.3.1)",
         "직접 만들어 **매달 나가는 구독료 없음**",
       ],
       tags: ["워크인전용", "구독료없음"],
@@ -238,8 +238,8 @@ export const gopsslDetail: ProjectDetail = {
       body: "",
       shortBody: [
         "방문 이력·시술·결제 내역을 **고객 카드 한 장에 통합**",
-        "**이름 검색·초성 정렬**로 바로 찾기",
-        "실사용 중 **누적 약 350명** 등록·관리",
+        "**매장별 테넌트 분리**·argon2id 해시·토큰 분리로 보호",
+        "**2025.08부터** 실제 매장 장부로 사용 중",
       ],
       tags: ["고객카드", "빠른검색"],
       image: gopsslOutcomeLedger,
@@ -261,9 +261,12 @@ export const gopsslDetail: ProjectDetail = {
       category: "App",
       items: ["React Native", "Expo", "TypeScript", "Redux Toolkit"],
     },
-    { category: "Backend", items: ["FastAPI", "Python", "SQLAlchemy", "JWT"] },
+    {
+      category: "Backend",
+      items: ["FastAPI", "Python", "SQLAlchemy", "JWT", "argon2id"],
+    },
     { category: "Database", items: ["PostgreSQL"] },
-    { category: "Infra", items: ["Oracle Cloud (OCI)"] },
+    { category: "Infra", items: ["AWS Lightsail"] },
     { category: "External", items: ["카카오 로컬 API"] },
   ],
   stackDiagram: gopsslStackArchitecture,
