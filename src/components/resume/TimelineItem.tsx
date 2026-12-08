@@ -2,8 +2,11 @@ import type { TimelineEntry } from "@/data/resume"
 
 export function TimelineItem({ item }: { item: TimelineEntry }) {
   return (
-    <div>
-      <div className="flex items-baseline justify-between gap-3">
+    // 모바일은 부제(sub)를 이름 옆에 이어 붙이고 자리가 모자라면 다음 줄로
+    // 넘겨 RESUME 한 화면에 다섯 블록이 다 들어오게 한다. sm 이상은 이름
+    // 아래 줄에 부제를 둔다.
+    <div className="flex items-baseline justify-between gap-3">
+      <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 sm:block">
         <div className="flex items-baseline gap-1.5">
           {item.link && (
             <a
@@ -36,17 +39,17 @@ export function TimelineItem({ item }: { item: TimelineEntry }) {
           </div>
         </div>
         <div
-          style={{ fontFamily: "var(--font-mono)" }}
-          className="shrink-0 whitespace-nowrap text-[9px] text-[#0C0F1A]/45 sm:text-[10px]"
+          style={{ fontFamily: "var(--font-body)" }}
+          className="text-[10px] font-normal leading-snug text-[#0C0F1A]/60 sm:text-[11px] sm:leading-relaxed"
         >
-          {item.date}
+          {item.sub}
         </div>
       </div>
       <div
-        style={{ fontFamily: "var(--font-body)" }}
-        className="text-[10px] font-normal leading-snug text-[#0C0F1A]/60 sm:text-[11px] sm:leading-relaxed"
+        style={{ fontFamily: "var(--font-mono)" }}
+        className="shrink-0 whitespace-nowrap text-[9px] text-[#0C0F1A]/45 sm:text-[10px]"
       >
-        {item.sub}
+        {item.date}
       </div>
     </div>
   )
