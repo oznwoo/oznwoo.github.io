@@ -42,7 +42,7 @@ export function PageResume({ isActive = true }: { isActive?: boolean }) {
         >
           Resume
         </span>
-        <div className="mt-1 mb-3 flex items-baseline gap-3 sm:mb-5 sm:gap-4 md:mb-6">
+        <div className="mt-1 mb-3 flex items-baseline gap-3 sm:mb-6 sm:gap-4 md:mb-8">
           <h2
             style={{ fontFamily: "var(--font-display)", fontWeight: 700 }}
             className="text-[clamp(1.1rem,5vw,2.2rem)] text-[#0C0F1A]"
@@ -55,7 +55,7 @@ export function PageResume({ isActive = true }: { isActive?: boolean }) {
             기초는 이렇게 쌓아 왔습니다
           </TitleWhisper>
         </div>
-        <div className="grid grid-cols-1 gap-x-6 gap-y-3 sm:gap-x-8 sm:gap-y-5 md:grid-cols-2 md:gap-x-14 md:gap-y-7">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-3 sm:gap-x-8 sm:gap-y-6 md:grid-cols-2 md:gap-x-14 md:gap-y-10">
           <TimelineBlock
             label="Education"
             items={education?.items}
@@ -124,7 +124,7 @@ function TimelineBlock({
     <div>
       <Reveal show={show}>
         <ResumeCardHeader label={label} color={RESUME_HEADER_COLOR} />
-        <div className="space-y-1.5 sm:space-y-3 md:space-y-3">
+        <div className="space-y-1.5 sm:space-y-3 md:space-y-4">
           {items.map((item) => (
             <TimelineItem key={item.name} item={item} />
           ))}
