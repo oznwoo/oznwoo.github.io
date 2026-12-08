@@ -46,9 +46,9 @@ export function PageAbout({ isActive = true }: { isActive?: boolean }) {
               style={{ fontFamily: "var(--font-display)", lineHeight: 1.3 }}
               className="text-[clamp(1.3rem,6vw,2.8rem)] font-light text-[#1B2333] mt-2 mb-4 md:mt-3 md:mb-6"
             >
-              <span className="text-[0.8em]">결국,</span>
+              <span className="text-[0.8em]">AI 시대일수록,</span>
               <br />
-              <span className="shimmer-title font-semibold">문제를 해결해야 합니다.</span>
+              <span className="shimmer-title font-semibold">기초가 실력입니다.</span>
             </h2>
           </Reveal>
           <Reveal
@@ -63,17 +63,18 @@ export function PageAbout({ isActive = true }: { isActive?: boolean }) {
               오진우입니다.
             </p>
             <p style={{ fontFamily: "var(--font-body)" }}>
-              사용자의 불편을 표면적으로 해결하는 데 그치지 않고, 다양한
-              관점에서 근본 원인을 살펴 쓸모 있는 해결책으로 구현하는 일을
-              좋아합니다.
+              AI가 코드를 대신 써 주는 시대일수록 오히려 탄탄한 이론적 기초가
+              더 중요해진다고 생각합니다. 직접 부딪혀 보고 이해한 사람이
+              AI에게도 정확하게 일을 맡기고, 그 결과가 맞는지 판단할 수 있기
+              때문입니다.
             </p>
             <p
               style={{ fontFamily: "var(--font-body)" }}
               className="hidden md:block"
             >
-              AI를 생각과 실행을 확장하는 도구로 활용하되, 무엇을 왜 만들고
-              어떻게 활용할지는 개발자가 판단해야 한다고 믿습니다. 과정을
-              꾸준히 쌓고, 의미 있는 결과로 증명하겠습니다.
+              그래서 AI를 맹신하지 않고 끊임없이 공부하며 직접 겪어 봅니다.
+              AI에 의존하는 개발자가 아니라, AI를 진정으로 활용하는 개발자가
+              되겠습니다.
             </p>
           </Reveal>
           <Reveal
@@ -82,7 +83,7 @@ export function PageAbout({ isActive = true }: { isActive?: boolean }) {
           >
             {[
               ["24세", "AGE"],
-              ["INFP", "MBTI"],
+              ["INFJ", "MBTI"],
               ["4.22", "GPA / 4.5"],
             ].map(([n, l]) => (
               <div key={l}>

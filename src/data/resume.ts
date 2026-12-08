@@ -6,15 +6,7 @@ export type TimelineEntry = {
   link?: string
 }
 
-export const CORE_SKILLS = [
-  "Python",
-  "TypeScript",
-  "React",
-  "Next.js",
-  "FastAPI",
-  "PostgreSQL",
-  "Claude Code",
-]
+export const CORE_SKILLS = ["TypeScript", "Next.js", "Python", "FastAPI"]
 
 export const EXP_COLS = [
   {
@@ -41,6 +33,7 @@ export const EXP_COLS = [
         name: "구름 DEEP DIVE 해커톤",
         sub: "CoChat for Business 팀 리더",
         date: "2026.04",
+        link: "/documents/goorm-deepdive-hackathon-certificate.pdf",
       },
       {
         name: "KIPS 종합학술대회",
@@ -67,8 +60,35 @@ export const EXP_COLS = [
       },
     ],
   },
+  {
+    title: "어학",
+    items: [
+      {
+        name: "TOEIC Speaking AL",
+        sub: "ETS",
+        date: "2026.10",
+        link: "/documents/toeic-speaking-certificate.pdf",
+      },
+    ],
+  },
+  {
+    title: "수상",
+    items: [
+      {
+        name: "본솔김종한장학재단 장학생",
+        sub: "전액 장학금",
+        date: "2021.03",
+        link: "/documents/bonsol-scholarship-certificate.pdf",
+      },
+      {
+        name: "한양대학교 성적우수 장학금",
+        sub: "SW브레인 2020-2·2021-2 · 성적우수 특별장학 2024-1",
+        date: "2020 – 2024",
+      },
+    ],
+  },
 ]
 
-// RESUME 섹션 헤더(EDUCATION/ACTIVITIES/SKILLS/CERTIFICATIONS) 색 —
+// RESUME 섹션 헤더(EDUCATION/ACTIVITIES/AWARDS/CERTIFICATIONS/SKILLS/LANGUAGE) 색 —
 // 좌측 네비게이터의 현재 선택 dot과 같은 메인 컬러로 통일한다.
 export const RESUME_HEADER_COLOR = "#4F6EF7"

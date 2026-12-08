@@ -27,8 +27,8 @@ export const PROJECTS = [
     subtitle: "미용실 매출·고객 관리 앱",
     description:
       "수기 장부를 쓰던 어머니의 미용실에서 출발한, 예약 없는 소규모 매장용 관리 앱",
-    // 기술스택(React Native·FastAPI)과 배포 인프라(OCI)를 모두 겸했어서 예외적으로 5개
-    tags: ["Mobile", "Fullstack", "React Native", "FastAPI", "OCI"],
+    // 기술스택(React Native·FastAPI)과 배포 인프라(AWS)를 모두 겸했어서 예외적으로 5개
+    tags: ["Mobile", "Fullstack", "React Native", "FastAPI", "AWS"],
     year: "2025",
     link: "https://github.com/oznwoo",
   },

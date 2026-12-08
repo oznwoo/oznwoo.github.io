@@ -21,7 +21,7 @@ import type { ProjectDetail } from "./types"
 
 export const fintagDetail: ProjectDetail = {
   period: "2026.04 – 2026.06",
-  role: "백엔드 개발 | ML 엔지니어링 (인턴십)",
+  role: "백엔드 개발 | ML 엔지니어링 (기업 연계 교육 프로젝트)",
   teamSize: 2,
   contributions: [
     { label: "기획·리딩", percent: 30 },
@@ -33,10 +33,10 @@ export const fintagDetail: ProjectDetail = {
   overviewHeadline:
     "재무 전문가가 부재한 중소기업을 위한 AI 자금 관리 에이전트",
   overviewBody:
-    "재무 전문지식이 없는 중소기업은 **유휴자금**을 방치해 매년 손실을 보면서도 알아채지 못합니다. Fintag는 유휴자금을 바탕으로 **현금흐름**을 예측해 **맞춤 금융 상품**을 제안합니다. **핀테크 스타트업 인턴십**으로 참여해 개발했습니다.",
-  roleHeadline: "현금흐름 예측 모델 고도화",
+    "재무 전문지식이 없는 중소기업은 **유휴자금**을 방치해 매년 손실을 보면서도 알아채지 못합니다. Fintag는 유휴자금을 바탕으로 **현금흐름**을 예측해 **맞춤 금융 상품**을 제안합니다. 핀테크 풀스택 교육과정의 **기업 연계 프로젝트**로 참여해 개발했습니다.",
+  roleHeadline: "현금흐름 예측 기능 개발 · API 연동",
   roleBody:
-    "기존 예측 모델은 오차가 크고 예측 근거도 알 수 없었습니다. 이 문제를 풀기 위해 **백엔드 개발**과 **예측 모델 고도화**를 맡았습니다.",
+    "기존 예측 모델은 오차가 크고 예측 근거도 알 수 없었습니다. 이 문제를 풀기 위해 **예측 기능 개발**과 **API 연동**을 맡았습니다.",
   logoSrc: fintagLogo,
   aboutImage: fintagAboutHero,
   roleImage: fintagAboutRole,
@@ -45,8 +45,7 @@ export const fintagDetail: ProjectDetail = {
     "현금흐름 예측 생성부터 이상거래 탐지, 예측 근거 설명까지 실제 화면으로 이어지는 흐름을 담았습니다.",
   demoVideo: fintagDemoVideo,
   demoPoster: fintagDemoPoster,
-  githubDisabledReason:
-    "기업 프로덕션 환경에서 운영 중인 서비스로, 보안 정책상 소스 코드는 비공개입니다.",
+  githubDisabledReason: "기업 연계 프로젝트로 소스 코드는 비공개입니다.",
   problem: [
     {
       title: "데이터 전처리 부재",
@@ -62,11 +61,11 @@ export const fintagDetail: ProjectDetail = {
     },
     {
       title: "예측 정확도 부족",
-      body: "Prophet 단독 모델은 추세·계절성 같은 큰 흐름은 잘 포착했지만 급여일·카드결제일 같은 단기 반복 패턴은 노이즈로 처리해 놓쳤습니다. 기업 유형에 따라 MAPE가 최대 수백 %에 달할 만큼 오차율이 크고 미세 조정도 불가능했습니다.",
+      body: "Prophet 단독 모델은 추세·계절성 같은 큰 흐름은 잘 포착했지만 급여일·카드결제일 같은 단기 반복 패턴은 노이즈로 처리해 놓쳤습니다. 이런 반복 패턴을 모델에 직접 반영할 방법이 없어 미세 조정도 불가능했습니다.",
       shortBody: [
         "시계열 예측 모델(Prophet)은 큰 흐름만 포착",
         "**급여일·카드결제일 단기 패턴**은 노이즈로 놓침",
-        "예측 **오차율 최대 수백 %**",
+        "예측 **오차가 크고** 미세 조정 불가",
       ],
       icon: "target",
       tags: ["미세조정불가", "높은오차율"],
@@ -128,14 +127,14 @@ export const fintagDetail: ProjectDetail = {
     },
     {
       title: "Prophet + LightGBM 잔차 보정 + 고정지출 등록",
-      body: "Prophet으로 추세·계절성을 1차 예측한 뒤 LightGBM으로 Prophet이 설명하지 못한 잔차를 추가 학습시켜 오차를 줄였습니다. 급여일·카드결제일 같은 반복 패턴을 모델에 직접 등록해 예측 안정성과 정밀도를 더 끌어올렸습니다.",
+      body: "Prophet으로 추세·계절성을 1차 예측한 뒤 LightGBM으로 Prophet이 설명하지 못한 잔차를 추가 학습하는 복합 구조로 확장했습니다. 급여일·카드결제일 같은 반복 패턴도 모델에 직접 등록해, 앞선 전처리 개선과 함께 모의 데이터 검증에서 예측 오차율을 낮췄습니다.",
       comparison: {
         before: [
           {
             title: "단독 모델의 한계",
             detail: [
               "기존의 단독 모델 구조는 설명하지 못하던 **사각 지대**가 존재",
-              "평균 오차(MAPE) **9.6%(30일)~23.5%(365일)**",
+              "Prophet이 놓친 **잔차(오차)를 보정할 수단 없음**",
             ],
           },
           {
@@ -151,7 +150,7 @@ export const fintagDetail: ProjectDetail = {
             title: "잔차 보정 모델 추가",
             detail: [
               "복합 모델 구조로 확장하여 **잔차(오차)를 보정**",
-              "평균 오차 **7.4%(30일)~22.8%(365일)**로 개선",
+              "모의 데이터 검증에서 **예측 오차율 감소**",
             ],
           },
           {
@@ -217,7 +216,11 @@ export const fintagDetail: ProjectDetail = {
     },
   ],
   outcome: [
-    { stat: "67%", label: "평균 예측 오차율(MAPE) 감소", icon: "trend-down" },
+    {
+      stat: "단일 기준",
+      label: "은행 계좌 기반 전처리로 중복 집계 제거",
+      icon: "filter",
+    },
     {
       stat: "3단계",
       label: "Prophet·LightGBM·고정지출 파이프라인",
@@ -225,7 +228,7 @@ export const fintagDetail: ProjectDetail = {
     },
     {
       stat: "SHAP+LLM",
-      label: "예측 근거 자연어 설명 기능",
+      label: "SHAP 기여 요인 시각화·자연어 설명",
       icon: "sparkle",
     },
   ],
@@ -248,7 +251,7 @@ export const fintagDetail: ProjectDetail = {
       shortBody: [
         "급여일·카드결제일 등 **고정지출 패턴 등록** 완료",
         "잔차 보정으로 **안정적인 예측** 추세 확보",
-        "평균 예측 오차율(MAPE) **67% 감소**",
+        "모의 데이터 검증에서 **예측 오차율 감소**",
       ],
       tags: ["잔차보정", "고정지출등록"],
       image: fintagOutcomeAccuracy,
